@@ -729,5 +729,80 @@
     "challenges": "Validating cell inputs and checking full-grid completion reliably.",
     "futurePlans": "Add difficulty levels, hints, and automatic puzzle generation.",
     "type": "Frontend"
+  },
+
+
+  {
+    "title": "Lift Mate – Ergonomic Laptop Stand",
+    "description": "Team project focused on the conception and design of an ergonomic laptop stand across the entire innovation and product development process.",
+    "contributors": [
+      "Elias Kaiser",
+      "Vincent Diergardt",
+      "Leo Kuhn"
+    ],
+    "features": [
+      "Ergonomic concept for improved sitting and working posture",
+      "End-to-end innovation process from initial idea to design concept",
+      "Project management and structured team coordination"
+    ],
+    "techStack": [
+      "Project Management",
+      "Product Conception",
+      "Ergonomics & Design"
+    ],
+    "liveLink": "",
+    "frontendRepo": "",
+    "backendRepo": "",
+    "downloadLink": "",
+    "documentationLink": "/assets/images/projects/245_4B_Pitch_Laptopstütze_Vincent_Elias_Leo.docx",
+    "powerpointLink": "/assets/images/projects/245_4B_Pitch_Laptopstütze_Vincent_Elias_Leo.docx",
+    "powerpointLink1": "",
+    "powerpointLink2": "",
+    "powerpointLinks": [],
+    "drawioLink": "",
+    "drawioLinks": [],
+    "images": [
+      "/assets/images/projects/LiftMate.png"
+    ],
+    "videos": [],
+    "challenges": "Balancing ergonomics, structural stability, and everyday usability throughout the entire innovation process.",
+    "futurePlans": "Prototype refinement and practical testing in daily work environments.",
+    "type": "Design"
+  },
+  {
+    "title": " Modul 254-Accompanying Project TOPOMEDICS-AG",
+    "description": "Collaborative documentation and business process/workflow analysis conducted as part of the accompanying project for TOPOMEDICS-AG.",
+    "contributors": [
+      "Vincent Diergardt",
+      "Elias Kaiser",
+      "Fabian Immanuel Imhasly",
+      "Leo Kuhn"
+    ],
+    "features": [
+      "Structured project documentation with a table of contents",
+      "Analysis of business and operational workflows",
+      "Collaborative elaboration in a four-person team"
+    ],
+    "techStack": [
+      "Process Analysis",
+      "Documentation",
+      "Teamwork"
+    ],
+    "liveLink": "",
+    "frontendRepo": "",
+    "backendRepo": "",
+    "downloadLink": "",
+    "documentationLink": "/assets/images/projects/Dokumentation_Topomedics AG_Elias_Fabian_Vincent_Leo (2).docx",
+    "powerpointLink": "/assets/images/projects/254_Vortrag_Begleitprojekt-Topomedics_AG_Elias_Fabian_Leo_Vincent (1).pptx",
+    "powerpointLink1": "",
+    "powerpointLink2": "",
+    "powerpointLinks": [],
+    "drawioLink": "/assets/images/projects/254_2A_Flussdiagramm_und_Arbeitsanalyse.drawio (2).svg",
+    "drawioLinks": ["/assets/images/projects/Aktivitätendiagramm.Elias_ Leo_Fabian Vincent.drawio"],
+    "images": [],
+    "videos": [],
+    "challenges": "Ensuring consistent structuring and consolidating contributions from all four team members.",
+    "futurePlans": "Adding further process details and more in-depth documentation sections.",
+    "type": "Design"
   }
 ]
