@@ -687,7 +687,7 @@
     "powerpointLink2": "",
     "powerpointLinks": [],
     "drawioLink": "/assets/images/projects/Organigramm.drawio",
-    "drawioLinks": [],
+    "drawioLinks": ["/assets/images/projects/Aktivitätnen_Diagramm.Elias_ Leo_Fabian Vincent (1).drawio","/assets/images/projects/254_Geschäftsprozessmanagment_Appentwicklung_Programmablaufplan.drawio"],
     "images": ["/assets/images/projects/Elektro.png"],
     "videos": [],
     "challenges": "Coordinating project scope, team tasks, and shop features smoothly within the Module 306 mini-project.",
@@ -805,4 +805,5 @@
     "futurePlans": "Adding further process details and more in-depth documentation sections.",
     "type": "Design"
   }
+
 ]
