@@ -698,6 +698,11 @@
   {
     "title": "Python Sudoku Game",
     "description": "A simple Sudoku game developed using Python with a 9x9 grid where players can enter numbers and complete the puzzle.",
+    "contributors": [
+      "Elias Kaiser",
+      "Vincent Diergardt"
+
+    ],
     "features": [
       "Simple and easy-to-use interface",
       "9x9 Sudoku grid",
