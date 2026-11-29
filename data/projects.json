@@ -693,5 +693,36 @@
     "challenges": "Coordinating project scope, team tasks, and shop features smoothly within the Module 306 mini-project.",
     "futurePlans": "Extend shopping cart state management, filtering, and checkout workflows.",
     "type": "Frontend"
+  },
+
+  {
+    "title": "Python Sudoku Game",
+    "description": "A simple Sudoku game developed using Python with a 9x9 grid where players can enter numbers and complete the puzzle.",
+    "features": [
+      "Simple and easy-to-use interface",
+      "9x9 Sudoku grid",
+      "Pre-filled numbers",
+      "Input fields for missing numbers",
+      "Report of success when finished",
+      "Button to check if all fields are completed"
+    ],
+    "techStack": [
+      "Python",
+      "tkinter"
+    ],
+    "frontendRepo": "https://github.com/elias4864/Simple-Sudoku-Pygame",
+    "downloadLink": "/assets/releases/Simple-Sudoku-Pygame-main.zip",
+    "documentationLink": "",
+    "powerpointLink": "",
+    "powerpointLink1": "",
+    "powerpointLink2": "",
+    "powerpointLinks": [],
+    "drawioLink": "",
+    "drawioLinks": [],
+    "images": ["/assets/images/projects/Sudoku.png"],
+    "videos": [],
+    "challenges": "Validating cell inputs and checking full-grid completion reliably.",
+    "futurePlans": "Add difficulty levels, hints, and automatic puzzle generation.",
+    "type": "Frontend"
   }
 ]
