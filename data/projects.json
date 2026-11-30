@@ -23,6 +23,7 @@
     "frontendRepo": "https://github.com/Vinci4600/Anti-AI-Shield/tree/dev",
     "downloadLink": "/assets/releases/Anti-AI-Shield-dev (1).zip",
     "documentationLink": "",
+    "documentationLinks": [],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -60,6 +61,9 @@
     "backendRepo": "https://github.com/Vinci4600/World-of-Chewing-gum/tree/dev/Backend",
     "downloadLink": "https://github.com/Vinci4600/meine-projekt-downloads/releases/download/v1.1.2/World-of-Chewing-gum-main.zip",
     "documentationLink": "/assets/releases/Dokumentation_ Idee World of Chewing gum_One Shot_Elias und Vincent.docx",
+    "documentationLinks": [
+      "/assets/releases/Dokumentation_ Idee World of Chewing gum_One Shot_Elias und Vincent.docx"
+    ],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -97,6 +101,7 @@
     "frontendRepo": "https://github.com/elias4864/Titocci-Metalcostruzioni-SAGL-Website-",
     "downloadLink": "/assets/images/projects/Titocci-Metalcostruzioni-SAGL-Website--main (2).zip",
     "documentationLink": "",
+    "documentationLinks": [],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -128,6 +133,7 @@
     "frontendRepo": "https://github.com/elias4864/Website-Carosserie-Oerlikon",
     "downloadLink": "/assets/releases/Website-Carosserie-Oerlikon-main (1).zip",
     "documentationLink": "",
+    "documentationLinks": [],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -170,6 +176,9 @@
     "backendRepo": "https://github.com/LeoKuhnZH/WISS-Praktikum-App/tree/dev/backend",
     "downloadLink": "/assets/releases/WISS-Praktikum-App-main.zip",
     "documentationLink": "/assets/releases/426 Gruppenprojekt_WISS Connect Praktikumsportal_.docx",
+    "documentationLinks": [
+      "/assets/releases/426 Gruppenprojekt_WISS Connect Praktikumsportal_.docx"
+    ],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -203,6 +212,9 @@
     "backendRepo": "https://github.com/elias4864/Purpure-Ventures-Coding-Assessment",
     "downloadLink": "/assets/releases/Purpure-Ventures-Coding-Assessment-main.zip",
     "documentationLink": "/assets/releases/426 Gruppenprojekt_WISS Connect Praktikumsportal_.docx",
+    "documentationLinks": [
+      "/assets/releases/426 Gruppenprojekt_WISS Connect Praktikumsportal_.docx"
+    ],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -243,6 +255,7 @@
     "videos": [],
     "downloadLink": "/assets/releases/My-Wiki-main.zip",
     "documentationLink": "",
+    "documentationLinks": [],
     "powerpointLink": "/assets/releases/Modul 210_Präsentation_Wiki.js_Elias und Fabian.odp",
     "powerpointLink1": "/assets/images/projects/Präsentation_Wiki.js_Elias und Fabian.odp",
     "powerpointLink2": "",
@@ -285,6 +298,9 @@
     "videos": [],
     "downloadLink": "/assets/releases/MangaDB-main.zip",
     "documentationLink": "/assets/releases/Modul 210_Projektdokumentation_Wiki JS_Elias und Fabian.pdf",
+    "documentationLinks": [
+      "/assets/releases/Modul 210_Projektdokumentation_Wiki JS_Elias und Fabian.pdf"
+    ],
     "powerpointLink": "/assets/images/projects/MangaDB_Praesentation.pptx",
     "powerpointLink1": "/assets/images/projects/MangaDB_Praesentation.pptx",
     "powerpointLink2": "",
@@ -313,6 +329,9 @@
     "frontendRepo": "https://github.com/elias4864/Aufgabenplanner-Mobile-App",
     "downloadLink": "/assets/releases/Aufgabenplanner-Mobile-App-main.zip",
     "documentationLink": "/assets/releases/Modul 335_Projektdokumentation_Aufgabenplanner Master Todo Mobile Native App_Elias Kaiser.pd",
+    "documentationLinks": [
+      "/assets/releases/Modul 335_Projektdokumentation_Aufgabenplanner Master Todo Mobile Native App_Elias Kaiser.pd"
+    ],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -347,6 +366,9 @@
     "frontendRepo": "https://github.com/elias4864/Fussballquiz-React-Projekt",
     "downloadLink": "/assets/releases/Fussballquiz-React-Projekt-main.zip",
     "documentationLink": "/assets/releases/Projektdokumentation_ Webapplikation Viteserver_Fussballquiz_Elias Kaiser (1).pdf",
+    "documentationLinks": [
+      "/assets/releases/Projektdokumentation_ Webapplikation Viteserver_Fussballquiz_Elias Kaiser (1).pdf"
+    ],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -382,6 +404,9 @@
     "Repo": "https://gitlab.com/docker1472640/DockerKMU",
     "downloadLink": "/assets/releases/DockerKMU-main.zip",
     "documentationLink": "/assets/releases/Dokumentation_mit_Hermes_Testkonzept_Informatik-Edugames_AG__Elias_Kaiser_Modul_169-347 (1).pdf",
+    "documentationLinks": [
+      "/assets/releases/Dokumentation_mit_Hermes_Testkonzept_Informatik-Edugames_AG__Elias_Kaiser_Modul_169-347 (1).pdf"
+    ],
     "powerpointLink": "/assets/releases/Docker-Informatik_KMU_Edugames_AG_Elias_Kaiser_Modul_146-347 (1).odp",
     "powerpointLink1": "/assets/releases/Docker-Informatik_KMU_Edugames_AG_Elias_Kaiser_Modul_146-347 (1).odp",
     "powerpointLink2": "/assets/images/projects/Docker-Informatik KMU_Edugames AG_Elias Kaiser_ModulM146-347.odp",
@@ -429,6 +454,9 @@
     "frontendRepo": "https://github.com/elias4864/Manga-DB-mit-BCrypt-Hashing/tree/dev/manga-frontend",
     "downloadLink": "/assets/releases/Manga-DB-mit-BCrypt-Hashing-main.zip",
     "documentationLink": "/assets/releases/223_LB_Dokumentation.pdf",
+    "documentationLinks": [
+      "/assets/releases/223_LB_Dokumentation.pdf"
+    ],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -466,6 +494,7 @@
     "videos": [],
     "downloadLink": "/assets/releases/Glance-Home-Assistant-Dashboard--main.zip",
     "documentationLink": "",
+    "documentationLinks": [],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -496,6 +525,7 @@
       "Spring Boot"
     ],
     "downloadLink": "/assets/releases/M450-Apptesting-CodeQuiz-main.zip",
+    "documentationLink": "/assets/images/projects/Abschlussarbeit_Mögliche Features für SQ7A.pdf",
     "documentationLinks": [
       "/assets/images/projects/Abschlussarbeit_Mögliche Features für SQ7A.pdf",
       "/assets/releases/Sidequest 4B_Mockitotest_Elias Kaiser.pdf",
@@ -532,6 +562,7 @@
     "frontendRepo": "https://gitlab.com/elias4864/miniclub-website",
     "downloadLink": "/assets/releases/miniclub-website-main.zip",
     "documentationLink": "",
+    "documentationLinks": [],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -569,6 +600,9 @@
     ],
     "downloadLink": "/assets/releases/223-master.zip",
     "documentationLink": "/assets/images/projects/Sidequest 4B_Mockitotest_Elias Kaiser.pdf",
+    "documentationLinks": [
+      "/assets/images/projects/Sidequest 4B_Mockitotest_Elias Kaiser.pdf"
+    ],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
@@ -607,6 +641,9 @@
     "liveLink": "https://app.visily.ai/projects/5cb68c40-2b03-47d6-bfa1-80e98050b34d/boards/2314570/presenter?play-mode=All+screens",
     "downloadLink": "/assets/downloads/MasterTodo.apk",
     "documentationLink": "/assets/releases/LB-Vortrag_Elias_Leo_Vincent_Fabian.pdf",
+    "documentationLinks": [
+      "/assets/releases/LB-Vortrag_Elias_Leo_Vincent_Fabian.pdf"
+    ],
     "powerpointLink": "/assets/images/projects/LB-Vortrag_Elias_Leo und Vincent (1).pptx",
     "powerpointLink1": "/assets/images/projects/LB-Vortrag_Elias_Leo und Vincent (1).pptx",
     "powerpointLink2": "",
@@ -627,11 +664,9 @@
     "futurePlans": "Develop a functional backend implementation for the prototype.",
     "type": "Design"
   },
-
   {
     "title": "Codexo GmbH – Recruiting & Webauftritt",
     "description": "A tailored web presence and recruiting showcase designed to present open roles, company culture, and application workflows clearly and responsively.",
-
     "features": [
       "Clear recruiting and career presentation",
       "Responsive layout for desktop and mobile devices",
@@ -646,19 +681,21 @@
     "frontendRepo": "https://gitlab.com/bewerbung-codexo/bewerbung-codexo-gmbh-swiss-albanian-network",
     "downloadLink": "/assets/releases/bewerbung-codexo-gmbh-swiss-albanian-network-main.zip",
     "documentationLink": "",
+    "documentationLinks": [],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
     "powerpointLinks": [],
     "drawioLink": "",
     "drawioLinks": [],
-    "images": ["/assets/images/projects/Codexo.jpg"],
+    "images": [
+      "/assets/images/projects/Codexo.jpg"
+    ],
     "videos": [],
     "challenges": "Structuring recruiting information and company branding into a clear, modern, and easily maintainable web layout.",
     "futurePlans": "Expand interactive job filter options and integrate direct application tracking.",
     "type": "Frontend"
   },
-
   {
     "title": "Modul 306 – Elektroshop IT-Mini-Projekt",
     "description": "Collaborative IT mini-project for Module 306 featuring an online electronics shop concept, structured requirements and planning, and a clean web application interface.",
@@ -682,26 +719,32 @@
     "backendRepo": "",
     "downloadLink": "",
     "documentationLink": "/assets/images/projects/Dokumentation_Elektroshop_Vincent_Elias_Andreas.docx",
+    "documentationLinks": [
+      "/assets/images/projects/Dokumentation_Elektroshop_Vincent_Elias_Andreas.docx"
+    ],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
     "powerpointLinks": [],
     "drawioLink": "/assets/images/projects/Organigramm.drawio",
-    "drawioLinks": ["/assets/images/projects/Aktivitätnen_Diagramm.Elias_ Leo_Fabian Vincent (1).drawio","/assets/images/projects/254_Geschäftsprozessmanagment_Appentwicklung_Programmablaufplan.drawio"],
-    "images": ["/assets/images/projects/Elektro.png"],
+    "drawioLinks": [
+      "/assets/images/projects/Aktivitätnen_Diagramm.Elias_ Leo_Fabian Vincent (1).drawio",
+      "/assets/images/projects/254_Geschäftsprozessmanagment_Appentwicklung_Programmablaufplan.drawio"
+    ],
+    "images": [
+      "/assets/images/projects/Elektro.png"
+    ],
     "videos": [],
     "challenges": "Coordinating project scope, team tasks, and shop features smoothly within the Module 306 mini-project.",
     "futurePlans": "Extend shopping cart state management, filtering, and checkout workflows.",
     "type": "Frontend"
   },
-
   {
     "title": "Python Sudoku Game",
     "description": "A simple Sudoku game developed using Python with a 9x9 grid where players can enter numbers and complete the puzzle.",
     "contributors": [
       "Elias Kaiser",
       "Vincent Diergardt"
-
     ],
     "features": [
       "Simple and easy-to-use interface",
@@ -718,20 +761,21 @@
     "frontendRepo": "https://github.com/elias4864/Simple-Sudoku-Pygame",
     "downloadLink": "/assets/releases/Simple-Sudoku-Pygame-main.zip",
     "documentationLink": "",
+    "documentationLinks": [],
     "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
     "powerpointLinks": [],
     "drawioLink": "",
     "drawioLinks": [],
-    "images": ["/assets/images/projects/Sudoku.png"],
+    "images": [
+      "/assets/images/projects/Sudoku.png"
+    ],
     "videos": [],
     "challenges": "Validating cell inputs and checking full-grid completion reliably.",
     "futurePlans": "Add difficulty levels, hints, and automatic puzzle generation.",
     "type": "Frontend"
   },
-
-
   {
     "title": "Lift Mate – Ergonomic Laptop Stand",
     "description": "Team project focused on the conception and design of an ergonomic laptop stand across the entire innovation and product development process.",
@@ -755,11 +799,15 @@
     "backendRepo": "",
     "downloadLink": "",
     "documentationLink": "/assets/images/projects/245_4B_Pitch_Laptopstütze_Vincent_Elias_Leo.docx",
+    "documentationLinks": [
+      "/assets/images/projects/245_4B_Pitch_Laptopstütze_Vincent_Elias_Leo.docx",
+      "/assets/images/projects/PoC_Liftmate_Leo_Elias_Fabian_Vincent (1).docx"
+    ],
     "powerpointLink": "/assets/images/projects/245_4B_Pitch_Laptopstütze_Vincent_Elias_Leo.docx",
     "powerpointLink1": "",
     "powerpointLink2": "",
     "powerpointLinks": [],
-    "drawioLink": "",
+    "drawioLink": "/assets/images/projects/Risikoanalyse_Laptopstütze_Vincent_Leo_Elias_Fabian.draw.io 1 (2).drawio",
     "drawioLinks": [],
     "images": [
       "/assets/images/projects/LiftMate.png"
@@ -793,17 +841,25 @@
     "backendRepo": "",
     "downloadLink": "",
     "documentationLink": "/assets/images/projects/Dokumentation_Topomedics AG_Elias_Fabian_Vincent_Leo (2).docx",
+    "documentationLinks": [
+      "/assets/images/projects/Dokumentation_Topomedics AG_Elias_Fabian_Vincent_Leo (2).docx",
+      "/assets/images/projects/254_Geschäftsprozessmanagment_Appentwicklung_Programmablaufplan.drawio"
+    ],
     "powerpointLink": "/assets/images/projects/254_Vortrag_Begleitprojekt-Topomedics_AG_Elias_Fabian_Leo_Vincent (1).pptx",
     "powerpointLink1": "",
     "powerpointLink2": "",
     "powerpointLinks": [],
     "drawioLink": "/assets/images/projects/254_2A_Flussdiagramm_und_Arbeitsanalyse.drawio (2).svg",
-    "drawioLinks": ["/assets/images/projects/Aktivitätendiagramm.Elias_ Leo_Fabian Vincent.drawio"],
-    "images": ["/assets/images/projects/Topomedics.webp"],
+    "drawioLinks": [
+      "/assets/images/projects/Aktivitätendiagramm.Elias_ Leo_Fabian Vincent.drawio",
+
+    ],
+    "images": [
+      "/assets/images/projects/Topomedics.webp"
+    ],
     "videos": [],
     "challenges": "Ensuring consistent structuring and consolidating contributions from all four team members.",
-    "futurePlans": "Adding further process details and more in-depth documentation sections.",
-    "type": "Design"
+    "futurePlans": "Adding further process diagrams and refining workflow documentation.",
+    "type": "Process Analysis"
   }
-
 ]
