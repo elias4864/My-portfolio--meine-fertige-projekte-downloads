@@ -759,7 +759,7 @@
       "tkinter"
     ],
     "frontendRepo": "https://github.com/elias4864/Simple-Sudoku-Pygame",
-    "downloadLink": "/assets/releases/Simple-Sudoku-Pygame-main.zip",
+    "downloadLink": "public/assets/releases/Simple-Sudoku-Pygame-main (1).zip",
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -851,7 +851,7 @@
     "powerpointLinks": [],
     "drawioLink": "/assets/images/projects/254_2A_Flussdiagramm_und_Arbeitsanalyse.drawio (2).svg",
     "drawioLinks": [
-      "/assets/images/projects/Aktivitätendiagramm.Elias_ Leo_Fabian Vincent.drawio",
+      "/assets/images/projects/Aktivitätendiagramm.Elias_ Leo_Fabian Vincent.drawio"
 
     ],
     "images": [
