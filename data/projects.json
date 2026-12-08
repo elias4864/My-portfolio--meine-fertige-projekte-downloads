@@ -759,7 +759,8 @@
       "tkinter"
     ],
     "frontendRepo": "https://github.com/elias4864/Simple-Sudoku-Pygame",
-    "downloadLink": "public/assets/releases/Simple-Sudoku-Pygame-main (1).zip",
+
+    "downloadLink": "Simple-Sudoku-Pygame-main.zip",
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -769,7 +770,7 @@
     "drawioLink": "",
     "drawioLinks": [],
     "images": [
-      "/assets/images/projects/Sudoku.png"
+      "/assets/images/Minigames.jpg"
     ],
     "videos": [],
     "challenges": "Validating cell inputs and checking full-grid completion reliably.",
