@@ -27,6 +27,7 @@ import {
   GitFork,
   FolderGit2,
   Search,
+  AlertCircle,
 } from "lucide-react";
 import {
   PieChart,
@@ -38,6 +39,7 @@ import {
 
 const GITHUB_USERNAME = "elias4864";
 const GITHUB_TOKEN = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
+const CHART_COLORS = ["#6366f1", "#10b981", "#f59e0b", "#ec4899", "#06b6d4", "#8b5cf6"];
 
 function getGitHubHeaders(): HeadersInit {
   return GITHUB_TOKEN ? { Authorization: `token ${GITHUB_TOKEN}` } : {};
@@ -236,7 +238,7 @@ function AllRepositoriesSection({ repos }: { repos: Repo[] }) {
 }
 
 // ================================================
-// RELEASES SECTION SUB-COMPONENT (mit allen Repos)
+// RELEASES SECTION SUB-COMPONENT
 // ================================================
 function ReleasesSection({ repos }: { repos: Repo[] }) {
   const [selectedRepo, setSelectedRepo] = useState<string>("elias-portfolio");
@@ -350,6 +352,8 @@ function ReleasesSection({ repos }: { repos: Repo[] }) {
                           <a
                               key={asset.id}
                               href={asset.browser_download_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md bg-primary text-primary-content hover:opacity-90 transition"
                           >
                             <Download className="w-3.5 h-3.5" />
@@ -359,6 +363,8 @@ function ReleasesSection({ repos }: { repos: Repo[] }) {
 
                       <a
                           href={release.zipball_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md bg-base-200 hover:bg-base-300 transition"
                       >
                         <Download className="w-3.5 h-3.5" />
@@ -424,6 +430,7 @@ function AchievementsBadgesSection({
       ? Math.max(
           0,
           Math.floor(
+              // eslint-disable-next-line react-hooks/purity
               (Date.now() - new Date(accountCreatedAt).getTime()) /
               (1000 * 60 * 60 * 24 * 365.25)
           )
@@ -730,6 +737,7 @@ export default function DashboardPage() {
   const [commits, setCommits] = useState<Commit[]>([]);
   const [releasesCount, setReleasesCount] = useState<number>(0);
   const [accountCreatedAt, setAccountCreatedAt] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [stats, setStats] = useState({
     repos: 0,
     stars: 0,
@@ -739,12 +747,18 @@ export default function DashboardPage() {
   const [languagesData, setLanguagesData] = useState<LanguageData[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
+  const totalLangRepos = useMemo(
+      () => languagesData.reduce((sum, item) => sum + item.value, 0),
+      [languagesData]
+  );
+
   useEffect(() => {
     const controller = new AbortController();
 
     async function fetchGitHubData() {
       try {
         setLoading(true);
+        setError(null);
         const headers = getGitHubHeaders();
 
         const [profileRes, repoRes] = await Promise.all([
@@ -758,8 +772,12 @@ export default function DashboardPage() {
           ),
         ]);
 
-        if (!profileRes.ok) throw new Error("Failed to fetch profile");
-        if (!repoRes.ok) throw new Error("Failed to fetch repos");
+        if (!profileRes.ok) {
+          throw new Error(`GitHub-Profil konnte nicht geladen werden (Status ${profileRes.status})`);
+        }
+        if (!repoRes.ok) {
+          throw new Error(`Repositories konnten nicht geladen werden (Status ${repoRes.status})`);
+        }
 
         const profile = await profileRes.json();
         const repoData: Repo[] = await repoRes.json();
@@ -771,56 +789,71 @@ export default function DashboardPage() {
             (a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
         );
 
-        const commitPromises = sortedRepos.map(async (repo) => {
-          try {
-            const res = await fetch(
-                `https://api.github.com/repos/${GITHUB_USERNAME}/${repo.name}/commits?per_page=1`,
-                { headers, signal: controller.signal }
-            );
-            if (!res.ok) return null;
-            const data = await res.json();
-            if (!Array.isArray(data) || data.length === 0) return null;
+        const inspectedRepos = sortedRepos.slice(0, 30);
 
-            const c = data[0];
-            return {
-              message: c.commit.message,
-              url: c.html_url,
-              date: c.commit.author.date,
-              repo: repo.name,
-            } as Commit;
-          } catch {
-            return null;
+        const commitResults: Commit[] = [];
+        let totalDetectedReleases = 0;
+
+        for (let i = 0; i < inspectedRepos.length; i += 6) {
+          if (controller.signal.aborted) return;
+          const batch = inspectedRepos.slice(i, i + 6);
+
+          const batchData = await Promise.all(
+              batch.map(async (repo) => {
+                try {
+                  const [cRes, rRes] = await Promise.all([
+                    fetch(
+                        `https://api.github.com/repos/${GITHUB_USERNAME}/${repo.name}/commits?per_page=1`,
+                        { headers, signal: controller.signal }
+                    ),
+                    fetch(
+                        `https://api.github.com/repos/${GITHUB_USERNAME}/${repo.name}/releases?per_page=20`,
+                        { headers, signal: controller.signal }
+                    ),
+                  ]);
+
+                  let latestCommit: Commit | null = null;
+                  if (cRes.ok) {
+                    const cData = await cRes.json();
+                    if (Array.isArray(cData) && cData.length > 0) {
+                      const c = cData[0];
+                      latestCommit = {
+                        message: c.commit.message,
+                        url: c.html_url,
+                        date: c.commit.author.date,
+                        repo: repo.name,
+                      };
+                    }
+                  }
+
+                  let relCount = 0;
+                  if (rRes.ok) {
+                    const rData = await rRes.json();
+                    if (Array.isArray(rData)) relCount = rData.length;
+                  }
+
+                  return { latestCommit, relCount };
+                } catch {
+                  return { latestCommit: null, relCount: 0 };
+                }
+              })
+          );
+
+          for (const item of batchData) {
+            if (item.latestCommit) commitResults.push(item.latestCommit);
+            totalDetectedReleases += item.relCount;
           }
-        });
+        }
 
-        const commitResults = (await Promise.all(commitPromises)).filter(
-            (c): c is Commit => c !== null
-        );
-
-        const releaseChecks = await Promise.all(
-            sortedRepos.map(async (repo) => {
-              try {
-                const rRes = await fetch(
-                    `https://api.github.com/repos/${GITHUB_USERNAME}/${repo.name}/releases?per_page=20`,
-                    { headers, signal: controller.signal }
-                );
-                if (!rRes.ok) return 0;
-                const rData = await rRes.json();
-                return Array.isArray(rData) ? rData.length : 0;
-              } catch {
-                return 0;
-              }
-            })
-        );
-        const totalDetectedReleases = releaseChecks.reduce((sum, n) => sum + n, 0);
+        commitResults.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
         const langMap: Record<string, number> = {};
-        let totalLangRepos = 0;
+        let countedLangRepos = 0;
 
         repoData.forEach((r) => {
           if (r.language) {
             langMap[r.language] = (langMap[r.language] || 0) + 1;
-            totalLangRepos++;
+            countedLangRepos++;
           }
         });
 
@@ -828,10 +861,13 @@ export default function DashboardPage() {
             .map(([name, value]) => ({
               name,
               value,
-              percentage: totalLangRepos > 0 ? Math.round((value / totalLangRepos) * 1000) / 10 : 0,
+              percentage: countedLangRepos > 0 ? Math.round((value / countedLangRepos) * 1000) / 10 : 0,
             }))
             .sort((a, b) => b.value - a.value);
 
+        setAllRepos(sortedRepos);
+        setCommits(commitResults);
+        setReleasesCount(totalDetectedReleases);
         setAccountCreatedAt(profile.created_at ?? null);
         setStats({
           repos: profile.public_repos ?? repoData.length,
@@ -839,13 +875,11 @@ export default function DashboardPage() {
           forks: totalForks,
           followers: profile.followers ?? 0,
         });
-        setAllRepos(sortedRepos);
-        setCommits(commitResults);
-        setReleasesCount(totalDetectedReleases);
         setLanguagesData(langArr);
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
           console.error(err);
+          setError((err as Error).message || "Fehler beim Laden der GitHub-Daten.");
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -858,96 +892,57 @@ export default function DashboardPage() {
     return () => controller.abort();
   }, []);
 
-  const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#AF19FF", "#FF4560", "#FF9F40"];
-
   if (loading) {
     return (
-        <motion.section
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-base-content font-geist max-w-3xl mx-auto pt-1"
-        >
-          <div className="w-full max-w-3xl mx-auto min-h-[60vh] rounded-lg p-8 bg-base-200 backdrop-blur-sm flex flex-col items-center justify-center gap-4">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
-            <p className="text-base-content/70 text-sm">Loading GitHub Dashboard...</p>
-          </div>
-        </motion.section>
+        <div className="flex items-center justify-center gap-2 py-16 text-sm text-base-content/70">
+          <Loader2 className="w-5 h-5 animate-spin text-primary" />
+          <span>Lade GitHub-Dashboard für @{GITHUB_USERNAME}...</span>
+        </div>
     );
   }
 
   return (
-      <motion.section
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-base-content font-geist max-w-3xl mx-auto pt-1"
+      <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="space-y-6"
       >
-        <div className="w-full max-w-3xl mx-auto min-h-screen rounded-lg p-4 bg-base-200 backdrop-blur-sm hover:shadow-primary/10 transition-shadow duration-300">
-          {/* Header */}
-          <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              viewport={{ once: true }}
-              className="my-4 text-start"
-          >
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Github-Dashboard
-            </h2>
-          </motion.div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            {[
-              { label: "Github Repos", value: stats.repos },
-              { label: "Github Stars", value: stats.stars },
-              { label: "Github Forks", value: stats.forks },
-              { label: "Github Followers", value: stats.followers },
-            ].map((item) => (
-                <div
-                    key={item.label}
-                    className="bg-base-100 p-4 rounded-lg shadow-sm hover:shadow-md transition-all"
-                >
-                  <p className="text-sm text-base-content/70 mb-2 text-center">
-                    {item.label}
-                  </p>
-                  <p className="text-2xl font-bold text-center">{item.value}</p>
-                </div>
-            ))}
-          </div>
-
-          {/* All Repositories */}
-          <AllRepositoriesSection repos={allRepos} />
-
-          {/* Achievements & Badges Section */}
-          <AchievementsBadgesSection
-              username={GITHUB_USERNAME}
-              allRepos={allRepos}
-              languagesData={languagesData}
-              recentCommitsCount={commits.length}
-              releasesCount={releasesCount}
-              accountCreatedAt={accountCreatedAt}
-              stats={stats}
-          />
-
-          {/* Contribution Graph */}
-          <div>
-            <h3 className="text-xl my-3">Consistency &amp; Open-Source Activity</h3>
-            <div className="bg-base-100 p-4 rounded-lg shadow-sm overflow-x-auto">
-              <img
-                  src={`https://ghchart.rshah.org/${GITHUB_USERNAME}`}
-                  alt="GitHub Contribution Graph"
-                  className="w-full min-w-[500px] h-auto rounded-lg"
-                  loading="lazy"
-              />
+        {error && (
+            <div className="flex items-center gap-2 p-4 rounded-lg bg-error/15 border border-error/40 text-sm">
+              <AlertCircle className="w-4 h-4 text-error shrink-0" />
+              <span>{error}</span>
             </div>
+        )}
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="bg-base-100 p-4 rounded-lg border border-base-300 shadow-sm">
+            <p className="text-xs text-base-content/60">Public Repos</p>
+            <p className="text-2xl font-bold mt-1">{stats.repos}</p>
           </div>
+          <div className="bg-base-100 p-4 rounded-lg border border-base-300 shadow-sm">
+            <p className="text-xs text-base-content/60">Stars</p>
+            <p className="text-2xl font-bold mt-1">{stats.stars}</p>
+          </div>
+          <div className="bg-base-100 p-4 rounded-lg border border-base-300 shadow-sm">
+            <p className="text-xs text-base-content/60">Forks</p>
+            <p className="text-2xl font-bold mt-1">{stats.forks}</p>
+          </div>
+          <div className="bg-base-100 p-4 rounded-lg border border-base-300 shadow-sm">
+            <p className="text-xs text-base-content/60">Follower</p>
+            <p className="text-2xl font-bold mt-1">{stats.followers}</p>
+          </div>
+        </div>
 
-          {/* Language PieChart */}
-          {languagesData.length > 0 && (
-              <div className="pb-6 w-full rounded-lg my-6">
-                <h3 className="text-xl my-3 text-start">Language Usage</h3>
-
-                <div className="w-full h-80 bg-base-100 rounded-lg p-4 shadow-sm mb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-base-100 p-5 rounded-lg border border-base-300 shadow-sm space-y-3">
+            <h3 className="text-lg font-semibold flex items-center gap-2">
+              <Code2 className="w-5 h-5 text-primary" /> Sprachenverteilung
+            </h3>
+            {languagesData.length === 0 ? (
+                <p className="text-sm text-base-content/60 py-8 text-center">Keine Sprachdaten verfügbar.</p>
+            ) : (
+                <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
@@ -956,76 +951,69 @@ export default function DashboardPage() {
                           nameKey="name"
                           cx="50%"
                           cy="50%"
-                          outerRadius={80}
-                          fill="#8884d8"
-                          label
+                          outerRadius={85}
+                          label={({ name, value }) => {
+                            const numValue = Number(value ?? 0);
+                            const pct =
+                                totalLangRepos > 0
+                                    ? ((numValue / totalLangRepos) * 100).toFixed(1)
+                                    : "0.0";
+                            return `${name ?? ""} (${pct}%)`;
+                          }}
                       >
-                        {languagesData.map((entry, index) => (
-                            <Cell
-                                key={`cell-${entry.name}-${index}`}
-                                fill={COLORS[index % COLORS.length]}
-                            />
+                        {languagesData.map((entry, idx) => (
+                            <Cell key={entry.name} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
                         ))}
                       </Pie>
                       <Tooltip />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
+            )}
+          </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {languagesData.map((lang, idx) => (
-                      <div
-                          key={lang.name}
-                          className="flex items-center justify-between px-3 py-2 rounded-md bg-base-100 border border-base-300 text-xs"
-                      >
-                  <span className="inline-flex items-center gap-2 font-medium">
-                    <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: COLORS[idx % COLORS.length] }}
-                    />
-                    {lang.name}
-                  </span>
-                        <span className="text-base-content/70">
-                    {lang.value} ({lang.percentage}%)
-                  </span>
-                      </div>
-                  ))}
-                </div>
-              </div>
-          )}
-
-          {/* Recent Commits */}
-          {commits.length > 0 && (
-              <div className="my-6 bg-base-100 p-5 rounded-lg border border-base-300 shadow-sm space-y-3">
-                <h3 className="text-xl font-semibold flex items-center gap-2">
-                  <GitCommit className="w-5 h-5 text-primary" />
-                  Letzte Commits ({commits.slice(0, 10).length})
-                </h3>
-                <div className="space-y-2">
-                  {commits.slice(0, 10).map((c, idx) => (
-                      <a
-                          key={`${c.repo}-${c.date}-${idx}`}
-                          href={c.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-between gap-3 p-3 rounded-lg bg-base-200/60 hover:bg-base-200 border border-base-300 text-sm transition"
-                      >
-                        <div className="min-w-0">
-                          <p className="font-medium truncate">{c.message}</p>
-                          <p className="text-xs text-base-content/60">{c.repo}</p>
+          <div className="bg-base-100 p-5 rounded-lg border border-base-300 shadow-sm space-y-3">
+            <h3 className="text-lg font-semibold flex items-center gap-2">
+              <GitCommit className="w-5 h-5 text-primary" /> Letzte Commits
+            </h3>
+            {commits.length === 0 ? (
+                <p className="text-sm text-base-content/60 py-8 text-center">Keine aktuellen Commits gefunden.</p>
+            ) : (
+                <ul className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                  {commits.slice(0, 10).map((c) => (
+                      <li key={c.url} className="p-2.5 rounded-md bg-base-200/60 border border-base-300/60 text-xs">
+                        <div className="flex items-center justify-between gap-2 text-base-content/60 mb-1">
+                          <span className="font-semibold text-primary">{c.repo}</span>
+                          <span>{new Date(c.date).toLocaleDateString("de-CH")}</span>
                         </div>
-                        <span className="text-xs text-base-content/60 shrink-0">
-                    {new Date(c.date).toLocaleDateString("de-CH")}
-                  </span>
-                      </a>
+                        <a
+                            href={c.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium hover:underline line-clamp-1"
+                        >
+                          {c.message}
+                        </a>
+                      </li>
                   ))}
-                </div>
-              </div>
-          )}
-
-          {/* Releases Section */}
-          <ReleasesSection repos={allRepos} />
+                </ul>
+            )}
+          </div>
         </div>
-      </motion.section>
+
+        <AllRepositoriesSection repos={allRepos} />
+
+        <AchievementsBadgesSection
+            username={GITHUB_USERNAME}
+            allRepos={allRepos}
+            languagesData={languagesData}
+            recentCommitsCount={commits.length}
+            releasesCount={releasesCount}
+            accountCreatedAt={accountCreatedAt}
+            stats={stats}
+        />
+
+        <ReleasesSection repos={allRepos} />
+      </motion.div>
   );
 }
