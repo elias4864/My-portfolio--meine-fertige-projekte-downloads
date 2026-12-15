@@ -1,6 +1,6 @@
 [
   {
-    "title": "AI Learning Protection & Document Processing",
+    "title": "AI Learning Protection & Document Processing(Anti Scanner App)",
     "description": "A modular Python service for preparing, marking, and modifying metadata of documents (PDF, DOCX, PPTX, TXT) to label and complicate unauthorized AI learning.",
     "contributors": [
       "Elias Kaiser",
@@ -21,7 +21,7 @@
       "PyPDF2 / PDF-Libraries"
     ],
     "frontendRepo": "https://github.com/Vinci4600/Anti-AI-Shield/tree/dev",
-    "downloadLink": "/assets/releases/Anti-AI-Shield-dev (1).zip",
+    "downloadLink": "/assets/releases/Anti-AI-Shield-main (1).zip",
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -740,7 +740,7 @@
     "type": "Frontend"
   },
   {
-    "title": "Python Sudoku Game",
+    "title": "Python Arcade Minigames",
     "description": "A simple Sudoku game developed using Python with a 9x9 grid where players can enter numbers and complete the puzzle.",
     "contributors": [
       "Elias Kaiser",
@@ -756,11 +756,13 @@
     ],
     "techStack": [
       "Python",
-      "tkinter"
+      "tkinter",
+      "Pygame",
+      "Wrangler"
     ],
     "frontendRepo": "https://github.com/elias4864/Simple-Sudoku-Pygame",
 
-    "downloadLink": "Simple-Sudoku-Pygame-main.zip",
+    "downloadLink": "/assets/releases/Simple-Sudoku-Pygame-main (1).zip",
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
