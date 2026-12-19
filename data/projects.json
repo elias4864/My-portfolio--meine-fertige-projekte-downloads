@@ -21,7 +21,14 @@
       "PyPDF2 / PDF-Libraries"
     ],
     "frontendRepo": "https://github.com/Vinci4600/Anti-AI-Shield/tree/dev",
-    "downloadLink": "/assets/releases/Anti-AI-Shield-main (1).zip",
+    "downloadLink": "/assets/releases/Anti-AI-Shield-dev.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/Anti-AI-Shield-main (1).zip",
+        "notes": "Initial archive release"
+      }
+    ],
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -60,6 +67,13 @@
     "frontendRepo": "https://github.com/Vinci4600/World-of-Chewing-gum/tree/dev/Frontend",
     "backendRepo": "https://github.com/Vinci4600/World-of-Chewing-gum/tree/dev/Backend",
     "downloadLink": "https://github.com/Vinci4600/meine-projekt-downloads/releases/download/v1.1.2/World-of-Chewing-gum-main.zip",
+    "releases": [
+      {
+        "version": "v1.1.2",
+        "url": "https://github.com/Vinci4600/meine-projekt-downloads/releases/download/v1.1.2/World-of-Chewing-gum-main.zip",
+        "notes": "GitHub release archive"
+      }
+    ],
     "documentationLink": "/assets/releases/Dokumentation_ Idee World of Chewing gum_One Shot_Elias und Vincent.docx",
     "documentationLinks": [
       "/assets/releases/Dokumentation_ Idee World of Chewing gum_One Shot_Elias und Vincent.docx"
@@ -100,6 +114,13 @@
     "liveLink": "https://github.com/elias4864/Titocci-Metalcostruzioni-SAGL-Website-",
     "frontendRepo": "https://github.com/elias4864/Titocci-Metalcostruzioni-SAGL-Website-",
     "downloadLink": "/assets/images/projects/Titocci-Metalcostruzioni-SAGL-Website--main (2).zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/images/projects/Titocci-Metalcostruzioni-SAGL-Website--main (2).zip",
+        "notes": "Project zip release"
+      }
+    ],
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -132,6 +153,13 @@
     ],
     "frontendRepo": "https://github.com/elias4864/Website-Carosserie-Oerlikon",
     "downloadLink": "/assets/releases/Website-Carosserie-Oerlikon-main (1).zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/Website-Carosserie-Oerlikon-main (1).zip",
+        "notes": "Trial day build archive"
+      }
+    ],
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -175,6 +203,13 @@
     "frontendRepo": "https://github.com/LeoKuhnZH/WISS-Praktikum-App/tree/dev/frontend",
     "backendRepo": "https://github.com/LeoKuhnZH/WISS-Praktikum-App/tree/dev/backend",
     "downloadLink": "/assets/releases/WISS-Praktikum-App-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/WISS-Praktikum-App-main.zip",
+        "notes": "Portal source archive"
+      }
+    ],
     "documentationLink": "/assets/releases/426 Gruppenprojekt_WISS Connect Praktikumsportal_.docx",
     "documentationLinks": [
       "/assets/releases/426 Gruppenprojekt_WISS Connect Praktikumsportal_.docx"
@@ -211,6 +246,13 @@
     ],
     "backendRepo": "https://github.com/elias4864/Purpure-Ventures-Coding-Assessment",
     "downloadLink": "/assets/releases/Purpure-Ventures-Coding-Assessment-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/Purpure-Ventures-Coding-Assessment-main.zip",
+        "notes": "Assessment submission archive"
+      }
+    ],
     "documentationLink": "/assets/releases/426 Gruppenprojekt_WISS Connect Praktikumsportal_.docx",
     "documentationLinks": [
       "/assets/releases/426 Gruppenprojekt_WISS Connect Praktikumsportal_.docx"
@@ -254,6 +296,13 @@
     ],
     "videos": [],
     "downloadLink": "/assets/releases/My-Wiki-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/My-Wiki-main.zip",
+        "notes": "Helm & cluster manifests archive"
+      }
+    ],
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "/assets/releases/Modul 210_Präsentation_Wiki.js_Elias und Fabian.odp",
@@ -297,6 +346,13 @@
     ],
     "videos": [],
     "downloadLink": "/assets/releases/MangaDB-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/MangaDB-main.zip",
+        "notes": "Full-stack archive"
+      }
+    ],
     "documentationLink": "/assets/releases/Modul 210_Projektdokumentation_Wiki JS_Elias und Fabian.pdf",
     "documentationLinks": [
       "/assets/releases/Modul 210_Projektdokumentation_Wiki JS_Elias und Fabian.pdf"
@@ -328,6 +384,13 @@
     ],
     "frontendRepo": "https://github.com/elias4864/Aufgabenplanner-Mobile-App",
     "downloadLink": "/assets/releases/Aufgabenplanner-Mobile-App-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/Aufgabenplanner-Mobile-App-main.zip",
+        "notes": "Android project archive"
+      }
+    ],
     "documentationLink": "/assets/releases/Modul 335_Projektdokumentation_Aufgabenplanner Master Todo Mobile Native App_Elias Kaiser.pd",
     "documentationLinks": [
       "/assets/releases/Modul 335_Projektdokumentation_Aufgabenplanner Master Todo Mobile Native App_Elias Kaiser.pd"
@@ -364,7 +427,15 @@
       "Docker-Compose"
     ],
     "frontendRepo": "https://github.com/elias4864/Fussballquiz-React-Projekt",
+    "backendRepo": "https://github.com/elias4864/Fussballquizapplikation",
     "downloadLink": "/assets/releases/Fussballquiz-React-Projekt-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/Fussballquiz-React-Projekt-main.zip",
+        "notes": "Frontend & compose release"
+      }
+    ],
     "documentationLink": "/assets/releases/Projektdokumentation_ Webapplikation Viteserver_Fussballquiz_Elias Kaiser (1).pdf",
     "documentationLinks": [
       "/assets/releases/Projektdokumentation_ Webapplikation Viteserver_Fussballquiz_Elias Kaiser (1).pdf"
@@ -377,7 +448,6 @@
     "drawioLinks": [
       "/assets/images/projects/Infrastruktur React Komponenten Fussballqiuz_Elias.drawio"
     ],
-    "backendRepo": "https://github.com/elias4864/Fussballquizapplikation",
     "images": [
       "/assets/images/projects/Fussballquiz.png"
     ],
@@ -403,6 +473,13 @@
     ],
     "Repo": "https://gitlab.com/docker1472640/DockerKMU",
     "downloadLink": "/assets/releases/DockerKMU-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/DockerKMU-main.zip",
+        "notes": "Docker KMU release"
+      }
+    ],
     "documentationLink": "/assets/releases/Dokumentation_mit_Hermes_Testkonzept_Informatik-Edugames_AG__Elias_Kaiser_Modul_169-347 (1).pdf",
     "documentationLinks": [
       "/assets/releases/Dokumentation_mit_Hermes_Testkonzept_Informatik-Edugames_AG__Elias_Kaiser_Modul_169-347 (1).pdf"
@@ -452,7 +529,15 @@
       "Tomcat"
     ],
     "frontendRepo": "https://github.com/elias4864/Manga-DB-mit-BCrypt-Hashing/tree/dev/manga-frontend",
+    "backendRepo": "https://github.com/elias4864/Manga-DB-mit-BCrypt-Hashing/tree/dev/manga-backend",
     "downloadLink": "/assets/releases/Manga-DB-mit-BCrypt-Hashing-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/Manga-DB-mit-BCrypt-Hashing-main.zip",
+        "notes": "BCrypt security release"
+      }
+    ],
     "documentationLink": "/assets/releases/223_LB_Dokumentation.pdf",
     "documentationLinks": [
       "/assets/releases/223_LB_Dokumentation.pdf"
@@ -465,7 +550,6 @@
     "drawioLinks": [
       "/assets/images/projects/ANTI-AI DOCSHIELD_Workflow (1).drawio"
     ],
-    "backendRepo": "https://github.com/elias4864/Manga-DB-mit-BCrypt-Hashing/tree/dev/manga-backend",
     "images": [
       "/assets/images/projects/MangaDB.png"
     ],
@@ -493,6 +577,13 @@
     ],
     "videos": [],
     "downloadLink": "/assets/releases/Glance-Home-Assistant-Dashboard--main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/Glance-Home-Assistant-Dashboard--main.zip",
+        "notes": "Dashboard config release"
+      }
+    ],
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -525,6 +616,13 @@
       "Spring Boot"
     ],
     "downloadLink": "/assets/releases/M450-Apptesting-CodeQuiz-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/M450-Apptesting-CodeQuiz-main.zip",
+        "notes": "M450 testing archive"
+      }
+    ],
     "documentationLink": "/assets/images/projects/Abschlussarbeit_Mögliche Features für SQ7A.pdf",
     "documentationLinks": [
       "/assets/images/projects/Abschlussarbeit_Mögliche Features für SQ7A.pdf",
@@ -561,6 +659,13 @@
     ],
     "frontendRepo": "https://gitlab.com/elias4864/miniclub-website",
     "downloadLink": "/assets/releases/miniclub-website-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/miniclub-website-main.zip",
+        "notes": "Static web archive"
+      }
+    ],
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -599,6 +704,13 @@
       "Mockito"
     ],
     "downloadLink": "/assets/releases/223-master.zip",
+    "releases": [
+      {
+        "version": "master",
+        "url": "/assets/releases/223-master.zip",
+        "notes": "RBAC & JUnit release"
+      }
+    ],
     "documentationLink": "/assets/images/projects/Sidequest 4B_Mockitotest_Elias Kaiser.pdf",
     "documentationLinks": [
       "/assets/images/projects/Sidequest 4B_Mockitotest_Elias Kaiser.pdf"
@@ -640,6 +752,13 @@
     ],
     "liveLink": "https://app.visily.ai/projects/5cb68c40-2b03-47d6-bfa1-80e98050b34d/boards/2314570/presenter?play-mode=All+screens",
     "downloadLink": "/assets/downloads/MasterTodo.apk",
+    "releases": [
+      {
+        "version": "apk",
+        "url": "/assets/downloads/MasterTodo.apk",
+        "notes": "Prototype APK download"
+      }
+    ],
     "documentationLink": "/assets/releases/LB-Vortrag_Elias_Leo_Vincent_Fabian.pdf",
     "documentationLinks": [
       "/assets/releases/LB-Vortrag_Elias_Leo_Vincent_Fabian.pdf"
@@ -680,6 +799,13 @@
     "liveLink": "",
     "frontendRepo": "https://gitlab.com/bewerbung-codexo/bewerbung-codexo-gmbh-swiss-albanian-network",
     "downloadLink": "/assets/releases/bewerbung-codexo-gmbh-swiss-albanian-network-main.zip",
+    "releases": [
+      {
+        "version": "main",
+        "url": "/assets/releases/bewerbung-codexo-gmbh-swiss-albanian-network-main.zip",
+        "notes": "Recruiting showcase archive"
+      }
+    ],
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -718,6 +844,7 @@
     "frontendRepo": "",
     "backendRepo": "",
     "downloadLink": "",
+    "releases": [],
     "documentationLink": "/assets/images/projects/Dokumentation_Elektroshop_Vincent_Elias_Andreas.docx",
     "documentationLinks": [
       "/assets/images/projects/Dokumentation_Elektroshop_Vincent_Elias_Andreas.docx"
@@ -740,7 +867,7 @@
     "type": "Frontend"
   },
   {
-    "title": "Python Arcade Minigames",
+    "title": "Python Arcade Minigames(Pygames)",
     "description": "A simple Sudoku game developed using Python with a 9x9 grid where players can enter numbers and complete the puzzle.",
     "contributors": [
       "Elias Kaiser",
@@ -761,8 +888,14 @@
       "Wrangler"
     ],
     "frontendRepo": "https://github.com/elias4864/Simple-Sudoku-Pygame",
-
     "downloadLink": "/assets/releases/CodeArcade-V.1.0.0.zip",
+    "releases": [
+      {
+        "version": "v1.0.0",
+        "url": "/assets/releases/CodeArcade-V.1.0.0.zip",
+        "notes": "CodeArcade v1.0.0 release"
+      }
+    ],
     "documentationLink": "",
     "documentationLinks": [],
     "powerpointLink": "",
@@ -801,68 +934,22 @@
     "frontendRepo": "",
     "backendRepo": "",
     "downloadLink": "",
+    "releases": [],
     "documentationLink": "/assets/images/projects/245_4B_Pitch_Laptopstütze_Vincent_Elias_Leo.docx",
     "documentationLinks": [
       "/assets/images/projects/245_4B_Pitch_Laptopstütze_Vincent_Elias_Leo.docx",
       "/assets/images/projects/PoC_Liftmate_Leo_Elias_Fabian_Vincent (1).docx"
     ],
-    "powerpointLink": "/assets/images/projects/245_4B_Pitch_Laptopstütze_Vincent_Elias_Leo.docx",
+    "powerpointLink": "",
     "powerpointLink1": "",
     "powerpointLink2": "",
     "powerpointLinks": [],
-    "drawioLink": "/assets/images/projects/Risikoanalyse_Laptopstütze_Vincent_Leo_Elias_Fabian.draw.io 1 (2).drawio",
+    "drawioLink": "",
     "drawioLinks": [],
-    "images": [
-      "/assets/images/projects/LiftMate.png"
-    ],
+    "images": [],
     "videos": [],
-    "challenges": "Balancing ergonomics, structural stability, and everyday usability throughout the entire innovation process.",
-    "futurePlans": "Prototype refinement and practical testing in daily work environments.",
+    "challenges": "Balancing ergonomic height adjustment, portability, and manufacturability in the PoC.",
+    "futurePlans": "Build a physical prototype and validate load stability.",
     "type": "Design"
-  },
-  {
-    "title": " Modul 254-Accompanying Project TOPOMEDICS-AG",
-    "description": "Collaborative documentation and business process/workflow analysis conducted as part of the accompanying project for TOPOMEDICS-AG.",
-    "contributors": [
-      "Vincent Diergardt",
-      "Elias Kaiser",
-      "Fabian Immanuel Imhasly",
-      "Leo Kuhn"
-    ],
-    "features": [
-      "Structured project documentation with a table of contents",
-      "Analysis of business and operational workflows",
-      "Collaborative elaboration in a four-person team"
-    ],
-    "techStack": [
-      "Process Analysis",
-      "Documentation",
-      "Teamwork"
-    ],
-    "liveLink": "",
-    "frontendRepo": "",
-    "backendRepo": "",
-    "downloadLink": "",
-    "documentationLink": "/assets/images/projects/Dokumentation_Topomedics AG_Elias_Fabian_Vincent_Leo (2).docx",
-    "documentationLinks": [
-      "/assets/images/projects/Dokumentation_Topomedics AG_Elias_Fabian_Vincent_Leo (2).docx",
-      "/assets/images/projects/254_Geschäftsprozessmanagment_Appentwicklung_Programmablaufplan.drawio"
-    ],
-    "powerpointLink": "/assets/images/projects/254_Vortrag_Begleitprojekt-Topomedics_AG_Elias_Fabian_Leo_Vincent (1).pptx",
-    "powerpointLink1": "",
-    "powerpointLink2": "",
-    "powerpointLinks": [],
-    "drawioLink": "/assets/images/projects/254_2A_Flussdiagramm_und_Arbeitsanalyse.drawio (2).svg",
-    "drawioLinks": [
-      "/assets/images/projects/Aktivitätendiagramm.Elias_ Leo_Fabian Vincent.drawio"
-
-    ],
-    "images": [
-      "/assets/images/projects/Topomedics.webp"
-    ],
-    "videos": [],
-    "challenges": "Ensuring consistent structuring and consolidating contributions from all four team members.",
-    "futurePlans": "Adding further process diagrams and refining workflow documentation.",
-    "type": "Process Analysis"
   }
 ]
