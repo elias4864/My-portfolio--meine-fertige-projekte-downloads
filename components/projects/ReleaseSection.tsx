@@ -38,6 +38,7 @@ export default function ReleasesSection({ repoName }: ReleasesProps) {
 
     const [releases, setReleases] = useState<GitHubRelease[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         const headers: HeadersInit = TOKEN
@@ -47,6 +48,7 @@ export default function ReleasesSection({ repoName }: ReleasesProps) {
         async function loadReleases() {
             try {
                 setLoading(true);
+                setError(null);
                 const res = await fetch(
                     `https://api.github.com/repos/${USERNAME}/${repoName}/releases`,
                     { headers }
@@ -56,6 +58,7 @@ export default function ReleasesSection({ repoName }: ReleasesProps) {
                 setReleases(data);
             } catch (err) {
                 console.error(err);
+                setError("GitHub-Releases sind aktuell nicht erreichbar.");
             } finally {
                 setLoading(false);
             }
@@ -73,6 +76,10 @@ export default function ReleasesSection({ repoName }: ReleasesProps) {
         );
     }
 
+    if (error) {
+        return <p className="text-sm text-red-400 p-4">{error}</p>;
+    }
+
     if (releases.length === 0) {
         return (
             <p className="text-sm text-base-content/60 p-4">
@@ -83,7 +90,7 @@ export default function ReleasesSection({ repoName }: ReleasesProps) {
 
     return (
         <div className="space-y-4 my-6">
-            <h3 className="text-xl font-semibold">Releases & Downloads</h3>
+            <h3 className="text-xl font-semibold">Releases &amp; Downloads</h3>
 
             {releases.map((release, index) => (
                 <div
@@ -95,18 +102,18 @@ export default function ReleasesSection({ repoName }: ReleasesProps) {
                         <div className="flex items-center gap-2">
                             <Tag className="w-4 h-4 text-primary" />
                             <span className="font-bold text-lg">
-                                {release.name || release.tag_name}
-                            </span>
+                {release.name || release.tag_name}
+              </span>
                             {index === 0 && (
                                 <span className="px-2 py-0.5 text-xs rounded-full bg-green-500/20 text-green-400 border border-green-500/30">
-                                    Latest
-                                </span>
+                  Latest
+                </span>
                             )}
                         </div>
 
                         <span className="text-xs text-base-content/60">
-                            {new Date(release.published_at).toLocaleDateString("de-CH")}
-                        </span>
+              {new Date(release.published_at).toLocaleDateString("de-CH")}
+            </span>
                     </div>
 
                     {/* Release-Beschreibung */}
@@ -134,7 +141,7 @@ export default function ReleasesSection({ repoName }: ReleasesProps) {
                             className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md bg-base-200 hover:bg-base-300 transition"
                         >
                             <Download className="w-3.5 h-3.5" />
-                            Source Code (.zip)
+                            Download Source Code (.zip)
                         </a>
 
                         <a

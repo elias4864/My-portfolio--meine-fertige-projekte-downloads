@@ -52,7 +52,7 @@ export default function AboutPage() {
             <p className="text-sm sm:text-base text-base-content/80 leading-relaxed">
               I’m Elias Kaiser, a passionate Application Developer focused on
               building modern, secure web applications and native mobile App.
-              I specialize in React.js, Java, and Tailwind CSS and HTML/CSS .
+              I specialize in React.js, TypeScript,  Java, and Tailwind CSS and HTML/CSS .
             </p>
 
             <p className="text-sm sm:text-base  text-base-content/80 leading-relaxed">
@@ -62,7 +62,7 @@ export default function AboutPage() {
             <p className="text-sm sm:text-base text-base-content/80 leading-relaxed">
               I enjoy turning ideas into practical solutions, writing clean and
               maintainable code, write Detailed project documentation and continuously improving applications through
-              comprehensive testing, quality assurance, debugging, refactoring my code and thoughtful design of the UI's.
+              comprehensive testing, quality assurance, debugging, refactoring my code and thoughtful design of the UI
 
 
             </p>

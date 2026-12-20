@@ -43,6 +43,7 @@ const socialCategories: SocialCategory[] = [
     links: [
       { icon: Github, href: "https://github.com/elias4864", label: "Github" },
       { icon: Gitlab, href: "https://gitlab.com/elias4864", label: "Gitlab" },
+
     ],
   },
   {
@@ -67,6 +68,9 @@ const socialCategories: SocialCategory[] = [
     title: "Messaging",
     links: [
       { icon: FaWhatsapp, href: "https://wa.me/+41764928305", label: "WhatsApp" },
+
+
+
 
 
     ],
